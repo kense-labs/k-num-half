@@ -2,6 +2,11 @@
 
 All notable changes to `k-num-half` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `half_is_nan`, `half_is_inf`, `half_is_finite`, `half_neg`, `half_abs`, `half_add`, and `half_mul`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

@@ -14,4 +14,16 @@ fn main() {
         let ok = if want { out.bits == answers[i] && out.inexact == (codes[i] == 2) } else { out.bits == 9 && !out.inexact && rc == codes[i] };
         law(k, want, rc == 0, ok); k += 1;
     } }
+    for i in 16 {
+        var h1 = num_half::Half { .. }; var h2 = num_half::Half { .. };
+        var s = num_half::Half { .. }; var m = num_half::Half { .. };
+        let ok = num_half::to_half((i - 8) as f32, true, h1) == 0
+            && num_half::to_half(2.0, true, h2) == 0
+            && num_half::half_add(h1.bits, h2.bits, true, s) == 0
+            && num_half::half_mul(h1.bits, h2.bits, true, m) == 0;
+        let post = num_half::half_is_finite(s.bits) && !num_half::half_is_nan(m.bits)
+            && !num_half::half_is_inf(m.bits)
+            && num_half::half_abs(num_half::half_neg(h1.bits)) == num_half::half_abs(h1.bits);
+        law(k + i, true, ok, post);
+    }
 }

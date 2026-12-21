@@ -3,8 +3,16 @@
 建议导入名为 `num_half`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-to_half(input, options) -> Result
-half_diagnostic(error) -> Diagnostic
+to_half(x, exact, out) -> i64
+from_half(h) -> f32
+half_is_nan(h) -> bool
+half_is_inf(h) -> bool
+half_is_finite(h) -> bool
+half_neg(h) -> u16
+half_abs(h) -> u16
+half_add(a, b, exact, out) -> i64
+half_mul(a, b, exact, out) -> i64
+half_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
