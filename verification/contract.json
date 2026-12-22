@@ -1,1 +1,15 @@
-{"scope":"binary32 与 binary16 双向位模式转换，保留符号零、无穷和可表示的 NaN 载荷，中点取偶，有限输入舍入为无穷时报溢出。精确模式拒绝损失，失败保留目标。不验证其他平台 NaN 静默化行为。","domain":"用 Python struct 离线生成 70 个正负 binary32 输入的半精度位模式和损失分类，包括次正规、正规、取偶与溢出边界相邻值，分别测试精确和舍入模式。端到端另枚举全部 65536 个半精度位模式往返。","mutant":["rest * 2 > divisor","rest * 2 >= divisor"]}
+{
+  "scope": "binary32 与 binary16 双向位模式转换，保留符号零、无穷和可表示的 NaN 载荷，中点取偶，有限输入舍入为无穷时报溢出。精确模式拒绝损失，失败保留目标。不验证其他平台 NaN 静默化行为。",
+  "domain": "用 Python struct 离线生成 70 个正负 binary32 输入的半精度位模式和损失分类，包括次正规、正规、取偶与溢出边界相邻值，分别测试精确和舍入模式。端到端另枚举全部 65536 个半精度位模式往返。",
+  "mutant": [
+    "rest * 2 > divisor",
+    "rest * 2 >= divisor"
+  ],
+  "verifiedBounds": {
+    "full": 156,
+    "prefix": 155,
+    "previousFull": 140,
+    "previousSource": "947f20839c3a01e9a8946e797dcbd6c4f71a94ba",
+    "preservedRowsSha256": "f39be0bac6326c2919e17bfe02673948868dd6c9763143e5be1e8d6ff860fe5e"
+  }
+}
